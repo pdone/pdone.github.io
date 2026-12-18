@@ -26,14 +26,14 @@
 <meta property="og:site_name" content="Pdone&#39;s Blog">
 <meta property="og:description" content="刚开始学习Python，试着写了一些东西，发现Python确实是非常容易上手，代码十分简短，并且有很多第三方库可以使用，同样的一种操作用别的语言可能需要10行代码，Python可能只要1行就能实现。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://cdn.awaw.cc/raw/pdone/static/master/img/article/python-historytoday/1.png">
+<meta property="og:image" content="https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/img/article/python-historytoday/1.png">
 <meta property="article:published_time" content="2018-11-28T16:00:00.000Z">
-<meta property="article:modified_time" content="2023-07-14T06:13:37.810Z">
+<meta property="article:modified_time" content="2026-12-18T06:34:57.106Z">
 <meta property="article:author" content="pdone">
 <meta property="article:tag" content="Python">
 <meta property="article:tag" content="reptile">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cdn.awaw.cc/raw/pdone/static/master/img/article/python-historytoday/1.png">
+<meta name="twitter:image" content="https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/img/article/python-historytoday/1.png">
   
   
     <meta name="referrer" content="no-referrer-when-downgrade">
@@ -888,7 +888,7 @@
 <h2 id="Code"><a href="#Code" class="headerlink" title="Code"></a>Code</h2><figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-comment">#!/usr/bin/env python3</span><br><span class="hljs-comment"># -*- coding: utf-8 -*-</span><br><span class="hljs-keyword">from</span> urllib <span class="hljs-keyword">import</span> request<br><span class="hljs-keyword">from</span> bs4 <span class="hljs-keyword">import</span> BeautifulSoup<br><br><span class="hljs-comment"># 初始化第一条要查的url</span><br>startUrl = <span class="hljs-string">&quot;http://www.lssdjt.com/11/29&quot;</span><br><br><span class="hljs-comment"># 打开一个txt用来保存爬到的数据</span><br>pageFile = <span class="hljs-built_in">open</span>(<span class="hljs-string">&#x27;historyTodayData.txt&#x27;</span>, <span class="hljs-string">&#x27;w&#x27;</span>, encoding=<span class="hljs-string">&#x27;utf-8&#x27;</span>)<br><br><span class="hljs-comment"># 获取数据 并返回下一天的url</span><br><span class="hljs-keyword">def</span> <span class="hljs-title function_">getdata</span>(<span class="hljs-params">url</span>):<br>    <span class="hljs-comment"># 请求url</span><br>    page = request.urlopen(url)<br>    <span class="hljs-comment"># 获取数据流</span><br>    pageStream = page.read()<br>    <span class="hljs-comment"># utf8解码</span><br>    pageHtml = pageStream.decode(<span class="hljs-string">&#x27;utf-8&#x27;</span>)<br>    <span class="hljs-comment"># 把页面转换成BeautifulSoup对象 具体使用方法 参考文末链接里的文档</span><br>    soup = BeautifulSoup(pageHtml, <span class="hljs-string">&quot;html.parser&quot;</span>)<br>    nextUrlClass = soup.find(<span class="hljs-string">&#x27;ul&#x27;</span>, &#123;<span class="hljs-string">&#x27;class&#x27;</span>: <span class="hljs-string">&#x27;bot&#x27;</span>&#125;).find(<span class="hljs-string">&#x27;li&#x27;</span>, &#123;<span class="hljs-string">&#x27;class&#x27;</span>: <span class="hljs-string">&#x27;r&#x27;</span>&#125;)<br>    next_url = nextUrlClass.a[<span class="hljs-string">&#x27;href&#x27;</span>]<br>    <span class="hljs-comment"># print(next_url)</span><br>    links = soup.find_all(<span class="hljs-string">&quot;a&quot;</span>, class_=<span class="hljs-string">&quot;screenshot&quot;</span>)<br>    <span class="hljs-keyword">for</span> link <span class="hljs-keyword">in</span> links:<br>        <span class="hljs-comment"># 微信小程序云开发提供的数据库是JSON数据库  可以直接导入JSON文件或者CSV文件  这里把内容整理成CSV格式的方便导入云数据库</span><br>        <span class="hljs-comment"># title,date,month,day  导入云数据库时微信会自动给每条数据生成_id</span><br>        <span class="hljs-built_in">print</span>(link.i.string, link.em.string, link.em.string.split(<span class="hljs-string">&#x27;年&#x27;</span>)[<span class="hljs-number">1</span>].replace(<span class="hljs-string">&#x27;月&#x27;</span>, <span class="hljs-string">&#x27; &#x27;</span>).replace(<span class="hljs-string">&#x27;日&#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>))<br>        <span class="hljs-comment"># 这里把数据行整理成我需要的格式</span><br>        tempStrLine = link.i.string+<span class="hljs-string">&#x27; &#x27;</span>+link.em.string+<span class="hljs-string">&#x27; &#x27;</span> + link.em.string.split(<span class="hljs-string">&#x27;年&#x27;</span>)[<span class="hljs-number">1</span>].replace(<span class="hljs-string">&#x27;月&#x27;</span>, <span class="hljs-string">&#x27; &#x27;</span>).replace(<span class="hljs-string">&#x27;日&#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>) + <span class="hljs-string">&#x27;\n&#x27;</span><br>        <span class="hljs-comment"># 这里开始把每行数据写到文件里</span><br>        pageFile.writelines(tempStrLine)<br>    <span class="hljs-keyword">return</span> next_url<br><br><span class="hljs-comment"># 循环365次</span><br><span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">365</span>):<br>    <span class="hljs-comment"># 递归调用获取数据方法</span><br>    startUrl = getdata(startUrl)<br><br><span class="hljs-comment"># 关闭文件</span><br>pageFile.close()<br></code></pre></td></tr></table></figure>
 
 <p>爬完的数据长下面这个样子，大概有一万多行，把列头title,date,month,day添加到第一行，文件扩展名改为csv就可以直接导入微信小程序云开发提供的数据库中了。</p>
-<p><img src="https://cdn.awaw.cc/raw/pdone/static/master/img/article/python-historytoday/1.png" srcset="/loading.svg" lazyload></p>
+<p><img src="https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/img/article/python-historytoday/1.png" srcset="/loading.svg" lazyload></p>
 <h2 id="参考内容"><a href="#参考内容" class="headerlink" title="参考内容"></a>参考内容</h2><p><a target="_blank" rel="noopener" href="https://www.crummy.com/software/BeautifulSoup/bs4/doc.zh/index.html">BeautifulSoup中文文档</a></p>
 
                 
@@ -956,7 +956,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2023年7月14日</div>
+          <div>2026年12月18日</div>
         </div>
       
       
@@ -1031,7 +1031,7 @@
       Fluid.utils.createCssLink('https://cdn.jsdelivr.net/npm/@waline/client@3.16.1/dist/waline.css')
       import('https://cdn.jsdelivr.net/npm/@waline/client@3.16.1/dist/waline.js').then(({ init }) => {
         var options = Object.assign(
-          {"serverURL":"https://waline.awaw.cc","path":"window.location.pathname","meta":["nick","mail","link"],"requiredMeta":["nick"],"lang":"zh-CN","emoji":["https://cdn.awaw.cc/raw/walinejs/emojis/main/alus"],"dark":"html[data-user-color-scheme=\"dark\"]","wordLimit":0,"pageSize":10},
+          {"serverURL":"https://waline.awaw.cc","path":"window.location.pathname","meta":["nick","mail","link"],"requiredMeta":["nick"],"lang":"zh-CN","emoji":["https://gh-proxy.org/raw.githubusercontent.com/walinejs/emojis/main/alus"],"dark":"html[data-user-color-scheme=\"dark\"]","wordLimit":0,"pageSize":10},
           {
             el: '#waline',
             path: window.location.pathname

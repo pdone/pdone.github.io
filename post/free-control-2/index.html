@@ -19,34 +19,37 @@
   <meta name="author" content="pdone">
   <meta name="keywords" content="pdone,Hexo,C++,C#,developer,vue">
   
-    <meta name="description" content="把 scrcpy 做成界面的 Android 投屏工具，重写为 Rust + Tauri，从 Windows 单平台扩到 Windows &#x2F; Linux &#x2F; macOS。">
+    <meta name="description" content="把 scrcpy 做成界面的 Android 投屏工具，重写为 Rust + Tauri，从 Windows 单平台扩到 Windows &#x2F; Linux &#x2F; macOS；新版带来应用列表、多窗口投屏、悬浮控制器、访问控制与外部控制。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FreeControl 用电脑控制手机 - 跨平台重写">
 <meta property="og:url" content="https://awaw.cc/post/free-control-2/">
 <meta property="og:site_name" content="Pdone&#39;s Blog">
-<meta property="og:description" content="把 scrcpy 做成界面的 Android 投屏工具，重写为 Rust + Tauri，从 Windows 单平台扩到 Windows &#x2F; Linux &#x2F; macOS。">
+<meta property="og:description" content="把 scrcpy 做成界面的 Android 投屏工具，重写为 Rust + Tauri，从 Windows 单平台扩到 Windows &#x2F; Linux &#x2F; macOS；新版带来应用列表、多窗口投屏、悬浮控制器、访问控制与外部控制。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://img.shields.io/github/actions/workflow/status/pdone/FreeControl/build.yml?style=for-the-badge&boxshadow=">
+<meta property="og:image" content="https://img.shields.io/github/actions/workflow/status/pdone/FreeControl/ci.yml?style=for-the-badge&boxshadow=">
 <meta property="og:image" content="https://img.shields.io/github/release/pdone/FreeControl?style=for-the-badge&boxshadow=">
 <meta property="og:image" content="https://img.shields.io/github/downloads/pdone/FreeControl/total?style=for-the-badge&boxshadow=">
 <meta property="og:image" content="https://img.shields.io/github/stars/pdone/FreeControl?style=for-the-badge&boxshadow=">
-<meta property="og:image" content="https://gh-proxy.org/https://raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/devices.png">
-<meta property="og:image" content="https://gh-proxy.org/https://raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/video.png">
-<meta property="og:image" content="https://gh-proxy.org/https://raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/environment.png">
-<meta property="og:image" content="https://gh-proxy.org/https://raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/logs.png">
+<meta property="og:image" content="https://img.shields.io/github/license/pdone/FreeControl?style=for-the-badge&boxshadow=">
+<meta property="og:image" content="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/devices.png">
+<meta property="og:image" content="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/apps.png">
+<meta property="og:image" content="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/video.png">
+<meta property="og:image" content="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/environment.png">
+<meta property="og:image" content="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/settings.png">
 <meta property="og:image" content="https://img.shields.io/badge/github-FreeControl-blue?style=for-the-badge">
 <meta property="og:image" content="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-fc.awaw.cc-fedcba?style=for-the-badge">
-<meta property="og:image" content="https://cdn.awaw.cc/raw/pdone/static/master/img/donate/zfb_wx.png?boxshadow=none">
-<meta property="article:published_time" content="2026-10-28T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-10-29T07:10:07.335Z">
+<meta property="og:image" content="https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/img/donate/zfb_wx.png?boxshadow=none">
+<meta property="article:published_time" content="2026-12-17T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-18T06:34:57.112Z">
 <meta property="article:author" content="pdone">
 <meta property="article:tag" content="Android">
 <meta property="article:tag" content="OpenSource">
 <meta property="article:tag" content="Rust">
 <meta property="article:tag" content="Svelte">
 <meta property="article:tag" content="Tauri">
+<meta property="article:tag" content="scrcpy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://img.shields.io/github/actions/workflow/status/pdone/FreeControl/build.yml?style=for-the-badge&boxshadow=">
+<meta name="twitter:image" content="https://img.shields.io/github/actions/workflow/status/pdone/FreeControl/ci.yml?style=for-the-badge&boxshadow=">
   
   
     <meta name="referrer" content="no-referrer-when-downgrade">
@@ -830,7 +833,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          3.4k 字
+          6.3k 字
         
       </span>
     
@@ -841,7 +844,7 @@
         
         
         
-          29 分钟
+          53 分钟
         
       </span>
     
@@ -895,8 +898,8 @@
               <div class="markdown-body">
                 
                 <h2 id="FreeControl"><a href="#FreeControl" class="headerlink" title="FreeControl"></a>FreeControl</h2><p style="display: flex;">
-<a target="_blank" rel="noopener" href="https://github.com/pdone/FreeControl/actions/workflows/build.yml">
-<img title="Workflow" style="margin: inherit;" src="https://img.shields.io/github/actions/workflow/status/pdone/FreeControl/build.yml?style=for-the-badge&boxshadow=" srcset="/loading.svg" lazyload></a>
+<a target="_blank" rel="noopener" href="https://github.com/pdone/FreeControl/actions/workflows/ci.yml">
+<img title="Workflow" style="margin: inherit;" src="https://img.shields.io/github/actions/workflow/status/pdone/FreeControl/ci.yml?style=for-the-badge&boxshadow=" srcset="/loading.svg" lazyload></a>
 
 <a target="_blank" rel="noopener" href="https://github.com/pdone/FreeControl/releases/latest">
 <img title="Latest Release" style="margin: inherit;" src="https://img.shields.io/github/release/pdone/FreeControl?style=for-the-badge&boxshadow=" srcset="/loading.svg" lazyload></a>
@@ -906,9 +909,12 @@
 
 <a target="_blank" rel="noopener" href="https://github.com/pdone/FreeControl">
 <img title="Stars" style="margin: inherit;" src="https://img.shields.io/github/stars/pdone/FreeControl?style=for-the-badge&boxshadow=" srcset="/loading.svg" lazyload></a>
+
+<a target="_blank" rel="noopener" href="https://github.com/pdone/FreeControl/blob/main/LICENSE">
+<img title="License" style="margin: inherit;" src="https://img.shields.io/github/license/pdone/FreeControl?style=for-the-badge&boxshadow=" srcset="/loading.svg" lazyload></a>
 </p>
 
-<h2 id="这次是重写，不是升级"><a href="#这次是重写，不是升级" class="headerlink" title="这次是重写，不是升级"></a>这次是重写，不是升级</h2><p><code>FreeControl</code> 是用电脑控制 Android 设备的图形界面。投屏、触控、录屏这些活全部由 <a target="_blank" rel="noopener" href="https://github.com/Genymobile/scrcpy">scrcpy</a> 完成，这个程序做的是另一件事：把 scrcpy 那串又长又记不住的长选项变成能点的控件，把设备清单、连接状态和运行环境管起来。</p>
+<h2 id="这次是重写，不是升级"><a href="#这次是重写，不是升级" class="headerlink" title="这次是重写，不是升级"></a>这次是重写，不是升级</h2><p><code>FreeControl</code> 是用电脑控制 Android 设备的图形界面。投屏、触控、录屏这些活全部由 <a target="_blank" rel="noopener" href="https://github.com/Genymobile/scrcpy">scrcpy</a> 完成，这个程序做的是另一件事：把 scrcpy 那串又长又记不住的长选项变成能点的控件，把设备清单、连接状态、应用与多窗口、悬浮控制器和运行环境管起来。</p>
 <p>第一代是 C# 写的 WPF 桌面程序，跑在 <code>.NET Framework</code> 上，只有 Windows 版。这一版换了地基：Rust + Tauri 2 做外壳，界面用 Svelte 和 Vite 写，同一套代码出 Windows、Linux、macOS 三个平台的包。因为改动到这个程度，它不是一个版本号能表达的事，所以值得单独写一篇。</p>
 <p>跟着形式一起变的，是三件读者会直接碰到的事：</p>
 <ul>
@@ -916,42 +922,71 @@
 <li><strong>产物</strong>：从单个 <code>FreeControl.exe</code> 变成一次发行六个包（Windows x64 &#x2F; ARM64 两个 exe，Linux 的 AppImage 与 deb，macOS 的 Apple 芯片与 Intel 两份 dmg），文件名里直接带系统与架构。同时安装包体积反而小了，Windows 单文件从 7.3 MB 降到 6.1 MB。</li>
 <li><strong>名字</strong>：<code>v2.3.0</code> 起程序名统一为 <code>FreeControl</code>，程序文件、窗口标题与文档里的写法不再有第二套；第一代同时改名为 <code>FreeControl Legacy</code>。数据目录没有跟着改名，仍是 <code>FreeControl2</code>，老配置不用搬。</li>
 </ul>
+<p>从 2.3.0 到现在的 2.9.0，功能又往前走了不少：应用列表与多窗口投屏、可配置的悬浮控制器、访问控制与密码锁、面向外部应用的本地服务、Windows 托盘以及设备页显示设置，都已经收进这个外壳里。</p>
 <p>早期那篇 <a href="/post/free-control">Free Control 用电脑控制手机 - 开源</a> 记录的就是第一代，其中的配置字段和版本说明只对 <code>1.x</code> 成立，换代之后已经不再适用。</p>
-<p><img src="https://gh-proxy.org/https://raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/devices.png" srcset="/loading.svg" lazyload alt="设备页：设备清单与连接控制"></p>
-<h2 id="现在能做什么"><a href="#现在能做什么" class="headerlink" title="现在能做什么"></a>现在能做什么</h2><h3 id="设备清单"><a href="#设备清单" class="headerlink" title="设备清单"></a>设备清单</h3><p>每台设备一个别名，背后存的是它的连接标识：USB 连接的序列号，或者无线的 <code>IP:端口</code>。设备可以增、删、改名，在线与已连接状态实时可见——状态由 adb 服务端直接告知，连接前还会再核对一次实际是否在线，不会出现卡片显示在线、点下去却连不上的情况。</p>
+<p><img src="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/devices.png" srcset="/loading.svg" lazyload alt="设备页：设备清单与连接控制"></p>
+<h2 id="现在能做什么"><a href="#现在能做什么" class="headerlink" title="现在能做什么"></a>现在能做什么</h2><h3 id="设备清单与排序"><a href="#设备清单与排序" class="headerlink" title="设备清单与排序"></a>设备清单与排序</h3><p>每台设备一个别名，背后存的是它的连接标识：USB 连接的序列号，或者无线的 <code>IP:端口</code>。设备可以增、删、改名，在线与已连接状态实时可见——状态由 adb 服务端直接告知，连接前还会再核对一次实际是否在线，不会出现卡片显示在线、点下去却连不上的情况。</p>
+<p>设备列表支持三种排序：按在线状态、按设备名称、按最后连接时间；再次选择当前方式即可在升序与降序之间切换，选择会记住。也可以拖动设备卡上的手柄手动排序，或用键盘拿起后按方向键移动。列表还能切换「详细」与「简洁」两种显示方式，简洁模式一屏能放更多设备。设备卡上的连接标识可就在旁边改无线端口，最后连接时间以相对时间显示；连接、断开、删除失败改为卡片上的短标签，悬停或键盘聚焦可看完整原因。</p>
+<p>设备页新增的「显示设置」可以逐个隐藏顶栏与设备卡上用不到的入口，包括全部连接、全部断开、排序、显示模式、应用列表、参数、控制器与删除，也能一键全部显示或全部隐藏。它只影响入口是否出现，设备数据与已有连接都不受影响。</p>
 <h3 id="无线配对与局域网扫描"><a href="#无线配对与局域网扫描" class="headerlink" title="无线配对与局域网扫描"></a>无线配对与局域网扫描</h3><p>添加设备是一个弹窗，四种方式在里面切换：USB、手动填 <code>IP:端口</code>、局域网扫描、配对码。</p>
 <p>Android 11 及以上在设备的「无线调试」里点「使用配对码配对设备」，程序会去找待配对的设备并把配对地址填好，输 6 位配对码就完成一次配对；此后连接端口由程序自己解析。局域网扫描则是点一下列出同网段里已开启无线调试的设备，选一个即可，扫描结果在添加时就能先起好别名。还在用 <code>adb tcpip 5555</code> 的老设备也能直接扫到。</p>
+<p>无线设备的连接端口会随设备重启或重开无线调试而变化：点「连接」时若原端口连不上，程序会按 IP 自动重新解析并再试一次；仍失败或已知端口时，可点连接标识旁的铅笔手动填写。</p>
+<h3 id="应用列表与多窗口投屏"><a href="#应用列表与多窗口投屏" class="headerlink" title="应用列表与多窗口投屏"></a>应用列表与多窗口投屏</h3><p>设备卡的「应用列表」会直接读出手机上可启动的应用，支持搜索、固定到顶部的「已固定」分组，以及按默认、名称、包名或最近打开排序；固定和排序方向都会记住，重启后还在。</p>
+<p>两个动作分得很清楚：</p>
+<ul>
+<li><strong>打开</strong>：优先在你已有的主屏投屏里打开应用，没有投屏时先启动一个。</li>
+<li><strong>新窗口打开</strong>：始终新建一个虚拟屏投屏窗口，参数按应用、设备、全局依次合并。</li>
+</ul>
+<p>同一台设备可以同时打开多个投屏窗口，新窗口和普通会话一样参与断开、日志与自动排列；关掉额外窗口不会改变手机屏幕的亮灭。应用列表里每个应用还能单独设置启动参数（分辨率、密度、画面编码等），这些参数只在该应用「新窗口打开」时生效，按包名记住，停用后取值仍保留，也能一键恢复默认。虚拟显示器参数里另增了「输入法显示策略」，可选跟随发起输入的窗口、显示在默认显示器或隐藏，从应用列表打开的应用默认跟随窗口。</p>
+<p><img src="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/apps.png" srcset="/loading.svg" lazyload alt="应用列表：搜索并打开设备上的应用"></p>
 <h3 id="参数面板"><a href="#参数面板" class="headerlink" title="参数面板"></a>参数面板</h3><p>源、视频、音频、控制、录制、窗口六组常用选项都做成了控件，每一项都对应 scrcpy 的某个长选项名。每个参数后面带一个「?」，点开能看到它的作用、平台与版本限制、与其它选项的互斥关系，以及不直观取值的解释。</p>
-<p>画面相关的选项出厂不预设，交由 scrcpy 自己决定，所以装完就能连。</p>
-<p>参数分两层：各参数页设置的是<strong>全局参数</strong>；设备卡上的「参数」是<strong>设备参数</strong>，只对那台设备生效并优先于全局参数，可以整体启用或停用。改一台设备的参数不会把列表里其它设备推走——它是个可扩大的弹窗。</p>
-<p><img src="https://gh-proxy.org/https://raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/video.png" srcset="/loading.svg" lazyload alt="参数页：常用选项控件"></p>
-<h3 id="连接控制"><a href="#连接控制" class="headerlink" title="连接控制"></a>连接控制</h3><p>设备卡上单台连接、单台断开；也可以一次连接或断开全部。多台设备可以同时投屏，每个投屏会话的进程与输出都由程序托管，断开最后一台后主窗口会自动回到前台。</p>
-<h3 id="运行环境"><a href="#运行环境" class="headerlink" title="运行环境"></a>运行环境</h3><p>scrcpy 与 adb 不随安装包分发，第一次启动后到「运行环境」页按需获取，下载完按官方校验值核对，不通过不写入。内置多条下载通道，直连失败会自动按序改用下一条并在进度区标明当前用的是哪条；连不上的通道在本次运行内会被跳过，也可以就地「切换通道」重下。</p>
+<p>画面相关的选项出厂不预设，交由 scrcpy 自己决定，所以装完就能连。控制页还提供 scrcpy 快捷键文档入口。</p>
+<p>参数分两层：各参数页设置的是<strong>全局参数</strong>；设备卡上的「参数」是<strong>设备参数</strong>，只对那台设备生效并优先于全局参数，可以整体启用或停用。设备参数覆盖项已扩到 13 项并分四节，界面是可扩大的弹窗，改一台设备的参数不会把列表里其它设备推走，底部还能看到这台设备将执行的命令。</p>
+<p>侧栏里原来叫「高级」的页面已改名为「更多」，图标也换成了圆圈三点；「额外参数」里的选项按空格逐个拆分、分别生效，值本身带空格时用引号包住即可。</p>
+<p><img src="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/video.png" srcset="/loading.svg" lazyload alt="参数页：常用选项控件"></p>
+<h3 id="悬浮控制器"><a href="#悬浮控制器" class="headerlink" title="悬浮控制器"></a>悬浮控制器</h3><p>每个主屏投屏会话都可以显示一条可配置的「控制器」悬浮按键条，默认提供主屏幕、返回、菜单、截图、音量、静音与电源，也可以自选按键与排列顺序。设备卡上能单独显示或隐藏它；设置页统一配置按钮与吸附位置，可选贴在左侧、右侧或下方。Windows 下控制器跟随投屏窗口，在最小化、最大化或全屏时自动隐藏；其他平台可以自由拖动并记住位置。</p>
+<h3 id="连接控制"><a href="#连接控制" class="headerlink" title="连接控制"></a>连接控制</h3><p>设备卡上单台连接、单台断开；也可以一次连接或断开全部。多台设备可以同时投屏，同一台设备还能再开多个窗口；每个投屏会话的进程与输出都由程序托管，断开最后一台后主窗口会自动回到前台。设备卡的「断开」会结束该设备的全部窗口。</p>
+<h3 id="运行环境"><a href="#运行环境" class="headerlink" title="运行环境"></a>运行环境</h3><p>scrcpy 与 adb 不随安装包分发，第一次启动后到「运行环境」页按需获取，下载完按官方校验值核对，不通过不写入。内置多条下载通道，直连失败会自动按序改用下一条并在进度区标明当前用的是哪条；连不上的通道在本次运行内会被跳过，下载太慢或失败时也可以在进度区就地「切换通道」重下。</p>
 <p>该页还能查看安装路径、在文件管理器里打开、检查更新，或者把目录换成你已有的那份。</p>
-<p><img src="https://gh-proxy.org/https://raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/environment.png" srcset="/loading.svg" lazyload alt="运行环境：获取 scrcpy 与 adb 的入口"></p>
+<p><img src="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/environment.png" srcset="/loading.svg" lazyload alt="运行环境：获取 scrcpy 与 adb 的入口"></p>
+<h3 id="访问控制"><a href="#访问控制" class="headerlink" title="访问控制"></a>访问控制</h3><p>设置页可以设置访问密码。开启后，可按闲置时长、程序重启或收进托盘自动锁定主窗口；锁定时内容被模糊遮罩盖住，输入正确密码才能继续操作，顶栏也提供「立即锁定」按钮。</p>
+<h3 id="外部控制"><a href="#外部控制" class="headerlink" title="外部控制"></a>外部控制</h3><p>设置页新增「外部控制」卡片：开启「启用本地服务」后，已适配的外部应用（如浮屿插件）可以自动发现并连接本机 FreeControl，读取设备状态，并按设备已保存的参数连接或断开设备。服务只监听本机、出厂关闭，保存后即时启停，不需要复制配对信息。</p>
+<p>本地服务运行时，卡片会显示当前本机地址与「接口文档」入口，可在浏览器中查看只读的设备接口说明；重新开启或重启后，地址会尽量保持不变。</p>
+<h3 id="托盘（Windows）"><a href="#托盘（Windows）" class="headerlink" title="托盘（Windows）"></a>托盘（Windows）</h3><p>Windows 上可以把程序收进通知区：到「设置 → 托盘」把「关闭窗口时」改为「收进托盘」后，关闭窗口只把程序留在通知区，投屏继续进行；右键托盘图标可以重新打开或彻底退出。托盘图标还能按任务栏明暗选择彩色、白色或黑色。</p>
 <h3 id="应用内更新"><a href="#应用内更新" class="headerlink" title="应用内更新"></a>应用内更新</h3><p>「关于」里可以检查更新，程序会下载并核对新版本后原地替换：Windows 与 Linux 的便携版自行重启完成，Linux 的安装包版本交给系统安装程序。设置页可以打开「自动检查更新」，发现新版本时只打开更新窗口，不会自己装。</p>
-<h3 id="日志"><a href="#日志" class="headerlink" title="日志"></a>日志</h3><p>会话输出逐条保留，已经结束的会话同样能回看。会话输出与关键操作还会一并写进日志文件，按日期命名，保留策略可选 7 天 &#x2F; 30 天 &#x2F; 永久（出厂 7 天）。清空界面上的会话输出不会动磁盘记录。</p>
-<p><img src="https://gh-proxy.org/https://raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/logs.png" srcset="/loading.svg" lazyload alt="设置页：外观、字体、界面语言、自动更新与日志设置"></p>
-<h3 id="命令预览"><a href="#命令预览" class="headerlink" title="命令预览"></a>命令预览</h3><p>底部实时显示将要下发的完整命令，一键复制。参数面板改了哪一项，这条命令就跟着变，想弄明白某个开关到底对应什么，看这里最直接。</p>
-<h3 id="外观与界面"><a href="#外观与界面" class="headerlink" title="外观与界面"></a>外观与界面</h3><p>深色、浅色、跟随系统三种主题，主题色可在预设里挑，也可以自己取色；侧栏能收成图标栏，腾出内容宽度。</p>
+<p>macOS 的 dmg 下载并校验后由 Finder 打开，把应用拖进「应用程序」覆盖旧版即可，应用不会自行退出。Windows 免安装版更新完成后文件名会跟到新版本（如从 <code>FreeControl_2.3.2_windows_x64.exe</code> 变成 <code>FreeControl_2.3.3_windows_x64.exe</code>），指向旧文件名的快捷方式需要重新指向新文件。</p>
+<h3 id="日志"><a href="#日志" class="headerlink" title="日志"></a>日志</h3><p>会话输出逐条持久化，已经结束的会话同样能回看；设置页会按窗口分别列出会话，可逐条查看与结束。会话输出与关键操作还会一并写进日志文件，按日期命名，保留策略可选 7 天 &#x2F; 30 天 &#x2F; 永久（出厂 7 天）。清空界面上的会话输出不会动磁盘记录；设置页有一键打开日志目录的入口。</p>
+<h3 id="命令预览"><a href="#命令预览" class="headerlink" title="命令预览"></a>命令预览</h3><p>底部实时显示将要下发的完整命令，一键复制。参数面板改了哪一项，这条命令就跟着变，想弄明白某个开关到底对应什么，看这里最直接。命令过长时可以横向滑动查看。</p>
+<h3 id="外观与界面"><a href="#外观与界面" class="headerlink" title="外观与界面"></a>外观与界面</h3><p>深色、浅色、跟随系统三种主题，主题色可在预设里挑，也可以自己取色；侧栏能收成图标栏，腾出内容宽度。深色主题下主按钮与分段控件的选中项换成了更柔和的实底与墨色，文字不再刺眼。</p>
 <p>设置页还能整体放大界面（100% &#x2F; 115% &#x2F; 130% &#x2F; 150%），文字、图标、间距与控件一起变，档位随配置保存，下次启动第一帧就是这个档位。界面字体与代码字体可以分别选，缺字由对应系统的默认字体栈补齐。界面语言支持简体中文与英文，也可跟随系统，切换后不必重启。</p>
-<h2 id="下载与快速开始"><a href="#下载与快速开始" class="headerlink" title="下载与快速开始"></a>下载与快速开始</h2><h3 id="运行要求"><a href="#运行要求" class="headerlink" title="运行要求"></a>运行要求</h3><p>Windows 10 &#x2F; 11（x64 与 ARM64 各一份免安装单文件），依赖系统自带的 WebView2——Windows 10 &#x2F; 11 一般已预装，缺失时用微软的 Evergreen 引导程序安装。Linux 提供 AppImage 与 deb。macOS 11 及以上提供 dmg，Apple 芯片与 Intel 各一份。</p>
+<p>各类弹窗统一了头部、滚动区与底栏的结构与间距；弹窗顶部条可以按住拖动窗口，双击在最大化与还原之间切换，遮罩与面板同步淡入淡出。主窗口也会记住上次关闭时的尺寸与位置，下次启动按原样打开（最大化状态不保留）。</p>
+<p><img src="https://gh-proxy.org/raw.githubusercontent.com/pdone/FreeControl/main/assets/screenshots/light/settings.png" srcset="/loading.svg" lazyload alt="设置页：外观、字体、语言、控制器、访问控制、外部控制、更新、托盘与日志设置"></p>
+<h2 id="下载与快速开始"><a href="#下载与快速开始" class="headerlink" title="下载与快速开始"></a>下载与快速开始</h2><h3 id="运行要求"><a href="#运行要求" class="headerlink" title="运行要求"></a>运行要求</h3><ul>
+<li><strong>Windows 10 &#x2F; 11</strong>：取 <code>_windows_x64.exe</code> 或 <code>_windows_arm64.exe</code>，免安装单文件；依赖系统自带的 WebView2，Windows 10 &#x2F; 11 一般已预装，缺失时用微软的 Evergreen 引导程序安装。</li>
+<li><strong>Linux</strong>：AppImage 直接运行；deb 交给系统的包管理器安装。</li>
+<li><strong>macOS 11 及以上</strong>：按芯片取 <code>_macos_arm64.dmg</code>（Apple 芯片）或 <code>_macos_x64.dmg</code>（Intel）；界面由系统 WebKit 渲染，需要 Safari 16.2 及以上。</li>
+</ul>
 <p>另外需要一台开启了「USB 调试」的 Android 设备。</p>
+<p>macOS 产物未经公证，首次打开会被系统拦下，二选一放行：到「系统设置 → 隐私与安全性」点「仍要打开」，或执行 <code>xattr -dr com.apple.quarantine /Applications/FreeControl.app</code>。</p>
 <h3 id="下载"><a href="#下载" class="headerlink" title="下载"></a>下载</h3><p>从 <a target="_blank" rel="noopener" href="https://github.com/pdone/FreeControl/releases/latest">Releases</a> 取最新版本：</p>
 <ul>
 <li><strong>Windows</strong>：免安装单文件，按架构选 <code>_windows_x64.exe</code> 或 <code>_windows_arm64.exe</code>，放到任意可写目录双击即用，不产出安装器。</li>
 <li><strong>Linux</strong>：AppImage 或 deb。</li>
-<li><strong>macOS</strong>：dmg，打开后把应用拖进「应用程序」。首次打开若被 Gatekeeper 拦下，「系统设置 → 隐私与安全性」里点「仍要打开」即可。</li>
+<li><strong>macOS</strong>：dmg，打开后把应用拖进「应用程序」。</li>
 </ul>
 <h3 id="快速开始"><a href="#快速开始" class="headerlink" title="快速开始"></a>快速开始</h3><ol>
 <li><strong>备好运行环境</strong>：首次启动后到「运行环境」页获取 scrcpy 与 adb。</li>
-<li><strong>添加设备</strong>：USB 连接填 <code>adb devices</code> 列出的序列号；无线连接可以选「局域网扫描」或「配对码」发现设备，也可以用手动填 <code>IP:端口</code> 的方式。添加时可以顺便给设备起个别名。</li>
+<li><strong>添加设备</strong>：USB 连接填 <code>adb devices</code> 列出的序列号；无线连接可以选「局域网扫描」或「配对码」发现设备，也可以手动填 <code>IP:端口</code>。添加时或扫描结果里都可以顺便给设备起个别名。</li>
 <li><strong>连接投屏</strong>：在设备卡上点「连接」。多台设备可以同时连接，底部的命令预览会显示实际下发的完整命令。</li>
-<li>之后按需在各参数页调整全局参数，或者为某台设备单独设一套设备参数。</li>
+<li><strong>打开应用</strong>：设备卡的「应用列表」可直接搜索并打开应用，也能用「新窗口打开」再起一路投屏，按应用保存启动参数。</li>
+<li><strong>按需调整</strong>：在各参数页改全局参数，或为单台设备单独设一套设备参数；需要的话再到设置页配置悬浮控制器、访问控制、外部控制或托盘。</li>
 </ol>
 <h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="设备连不上"><a href="#设备连不上" class="headerlink" title="设备连不上"></a>设备连不上</h3><p><strong>USB</strong>：先确认设备开了「开发者选项」与「USB 调试」——找不到开发者选项时，在「设置」-「关于手机」里连点「版本号」7 次即可显示；再确认数据线完好、Windows 设备管理器里该设备没有黄色感叹号，最后看 <code>adb devices</code> 能不能列出它。</p>
-<p><strong>无线</strong>：设备与电脑要在同一局域网。用「配对码」或「局域网扫描」重新添加一次通常最快；连接端口会随设备重启或重开无线调试而变化，设备变成离线时，点该设备卡上的「重新解析端口」。</p>
+<p><strong>无线</strong>：设备与电脑要在同一局域网。用「配对码」或「局域网扫描」重新添加一次通常最快；连接端口会随设备重启或重开无线调试而变化，点「连接」时程序会自动按 IP 重新解析端口并再试一次，仍失败或已知端口时，可点连接标识旁的铅笔手动修改。</p>
 <h3 id="提示找不到-scrcpy-或-adb"><a href="#提示找不到-scrcpy-或-adb" class="headerlink" title="提示找不到 scrcpy 或 adb"></a>提示找不到 scrcpy 或 adb</h3><p>到「运行环境」页获取，两者都不随安装包分发。也可以把该页的目录改成你已有的那份 scrcpy &#x2F; adb 目录。</p>
+<h3 id="下载失败或长时间卡在某个通道"><a href="#下载失败或长时间卡在某个通道" class="headerlink" title="下载失败或长时间卡在某个通道"></a>下载失败或长时间卡在某个通道</h3><p>直连失败会自动改用后面的通道；也可在进度区就地「切换通道」重下。连不上的通道在本次运行内会被跳过，不再重复等待。</p>
+<h3 id="Windows-上启动后界面空白"><a href="#Windows-上启动后界面空白" class="headerlink" title="Windows 上启动后界面空白"></a>Windows 上启动后界面空白</h3><p>确认系统已装 WebView2 运行时（Windows 10 &#x2F; 11 一般自带）。</p>
+<h3 id="Linux-上启动后界面不再更新"><a href="#Linux-上启动后界面不再更新" class="headerlink" title="Linux 上启动后界面不再更新"></a>Linux 上启动后界面不再更新</h3><p>虚拟机、软件渲染或远程会话这类环境下，界面可能只画出第一帧、之后就不再更新（点击其实生效）。程序启动时会自行判定并绕开这条渲染路径，多数环境无需干预；若仍然遇到，用 <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 FreeControl</code> 启动即可。</p>
 <h3 id="数据存在哪"><a href="#数据存在哪" class="headerlink" title="数据存在哪"></a>数据存在哪</h3><p>都在应用数据根下——Windows 是 <code>%APPDATA%/FreeControl2</code>，Linux 是 XDG 数据根下的同名目录，macOS 是 <code>~/Library/Application Support/FreeControl2</code>：</p>
 <table>
 <thead>
@@ -962,7 +997,7 @@
 </thead>
 <tbody><tr>
 <td><code>config.json</code></td>
-<td>单一配置文件（含 <code>schemaVersion</code>）：设备清单、全局参数、设备参数、日志保留策略</td>
+<td>单一配置文件（含 <code>schemaVersion</code>）：设备清单、全局参数、设备参数、日志保留策略等</td>
 </tr>
 <tr>
 <td><code>logs/yyyy-MM-dd.log</code></td>
@@ -976,7 +1011,10 @@
 <p>界面上能改的东西都落在这个 <code>config.json</code> 里。</p>
 <h3 id="怎么恢复出厂设置"><a href="#怎么恢复出厂设置" class="headerlink" title="怎么恢复出厂设置"></a>怎么恢复出厂设置</h3><p>删掉 <code>config.json</code> 再启动即可：设备清单、参数与保留策略都回到出厂默认。已下载的运行环境不受影响。</p>
 <h3 id="怎么更新到新版本"><a href="#怎么更新到新版本" class="headerlink" title="怎么更新到新版本"></a>怎么更新到新版本</h3><p>「关于」里点「检查更新」，或者在设置页打开「自动检查更新」。程序会下载并核对后原地替换，便携版自行重启完成。macOS 的 dmg 由 Finder 打开后覆盖旧版即可，应用不会自行退出。</p>
+<h3 id="版本号是怎么编的"><a href="#版本号是怎么编的" class="headerlink" title="版本号是怎么编的"></a>版本号是怎么编的</h3><p>版本号形如 <code>v&lt;主&gt;.&lt;次&gt;.&lt;修订&gt;</code>。次版本号增加表示这一版带来新能力，修订号增加只含修复与打磨；主版本号只在出现不兼容的变化时增加。每次发版的改动都记在更新日志里。</p>
 <h3 id="退出应用后-adb-还在跑"><a href="#退出应用后-adb-还在跑" class="headerlink" title="退出应用后 adb 还在跑"></a>退出应用后 adb 还在跑</h3><p>这是有意为之：退出不会结束 adb 服务端，已经建立的无线连接随应用退出继续保留，下次启动可以直接复用。</p>
+<h3 id="关闭窗口后程序还在运行吗"><a href="#关闭窗口后程序还在运行吗" class="headerlink" title="关闭窗口后程序还在运行吗"></a>关闭窗口后程序还在运行吗</h3><p>默认不会：关闭主窗口就退出，正在进行的投屏也随之结束。到「设置 → 托盘」把「关闭窗口时」改为「收进托盘」后，关闭窗口只会把程序留在通知区，投屏继续；要彻底退出，右键托盘图标选「退出」。托盘与这项设置只在 Windows 上出现。</p>
+<h3 id="能同时运行两个版本吗"><a href="#能同时运行两个版本吗" class="headerlink" title="能同时运行两个版本吗"></a>能同时运行两个版本吗</h3><p>同一用户账户下只允许运行一个实例：应用已在运行时再次双击，只会把已有窗口带回前台。免安装副本与更新后按发行名改名的新版共用同一实例身份；需要同时对比两个版本时，请换一个用户账户或另一台机器。</p>
 <h2 id="代码仓库"><a href="#代码仓库" class="headerlink" title="代码仓库"></a>代码仓库</h2><p style="display: -webkit-flex;">
 <a target="_blank" rel="noopener" href="https://github.com/pdone/FreeControl">
 <img title="点击查看" style="margin: inherit;" src="https://img.shields.io/badge/github-FreeControl-blue?style=for-the-badge" srcset="/loading.svg" lazyload></a>
@@ -986,7 +1024,7 @@
 </p>
 
 <h2 id="捐赠"><a href="#捐赠" class="headerlink" title="捐赠"></a>捐赠</h2><p>如果您觉得这个项目对您有帮助，欢迎请作者喝杯咖啡。☕</p>
-<p><img src="https://cdn.awaw.cc/raw/pdone/static/master/img/donate/zfb_wx.png?boxshadow=none" srcset="/loading.svg" lazyload></p>
+<p><img src="https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/img/donate/zfb_wx.png?boxshadow=none" srcset="/loading.svg" lazyload></p>
 <p>爱发电❤ <a target="_blank" rel="noopener" href="https://afdian.net/a/pdone">https://afdian.net/a/pdone</a></p>
 
                 
@@ -1021,6 +1059,8 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
+        <a href="/tags/OpenSource/" class="print-no-link">#OpenSource</a>
+      
         <a href="/tags/Tauri/" class="print-no-link">#Tauri</a>
       
         <a href="/tags/Rust/" class="print-no-link">#Rust</a>
@@ -1029,7 +1069,7 @@
       
         <a href="/tags/Android/" class="print-no-link">#Android</a>
       
-        <a href="/tags/OpenSource/" class="print-no-link">#OpenSource</a>
+        <a href="/tags/scrcpy/" class="print-no-link">#scrcpy</a>
       
     </div>
   
@@ -1054,13 +1094,13 @@
       
         <div class="license-meta-item license-meta-date">
           <div>发布于</div>
-          <div>2026年10月29日</div>
+          <div>2026年12月18日</div>
         </div>
       
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2026年10月29日</div>
+          <div>2026年12月18日</div>
         </div>
       
       
@@ -1129,7 +1169,7 @@
       Fluid.utils.createCssLink('https://cdn.jsdelivr.net/npm/@waline/client@3.16.1/dist/waline.css')
       import('https://cdn.jsdelivr.net/npm/@waline/client@3.16.1/dist/waline.js').then(({ init }) => {
         var options = Object.assign(
-          {"serverURL":"https://waline.awaw.cc","path":"window.location.pathname","meta":["nick","mail","link"],"requiredMeta":["nick"],"lang":"zh-CN","emoji":["https://cdn.awaw.cc/raw/walinejs/emojis/main/alus"],"dark":"html[data-user-color-scheme=\"dark\"]","wordLimit":0,"pageSize":10},
+          {"serverURL":"https://waline.awaw.cc","path":"window.location.pathname","meta":["nick","mail","link"],"requiredMeta":["nick"],"lang":"zh-CN","emoji":["https://gh-proxy.org/raw.githubusercontent.com/walinejs/emojis/main/alus"],"dark":"html[data-user-color-scheme=\"dark\"]","wordLimit":0,"pageSize":10},
           {
             el: '#waline',
             path: window.location.pathname
