@@ -188,20 +188,12 @@ a>div {
     cursor: url(https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/img/cursor/link.cur), pointer !important;
 }
 
+/* 站点主字体：由 tools/font-subset.py 生成的同源 WOFF2 子集（站点文本 + GB2312 一级常用字），
+   内容更新后可重新运行脚本生成；缺字回退到字体栈中的系统字体 */
 @font-face {
     font-family: AlibabaPuHuiTi-3-55-Regular;
     font-display: swap;
-    src:
-
-        url(https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/font/AlibabaPuHuiTi-3-55-Regular.subset.woff2) format('woff2'),
-        url(https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/font/AlibabaPuHuiTi-3-55-Regular.subset.woff) format('woff'),
-        url(https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/font/AlibabaPuHuiTi-3-55-Regular.subset.ttf) format('TrueType'),
-        url(https://gh-proxy.org/raw.githubusercontent.com/pdone/static/master/font/AlibabaPuHuiTi-3-55-Regular.subset.otf) format('opentype');
-
-    /* url(//puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi-3/AlibabaPuHuiTi-3-55-Regular/AlibabaPuHuiTi-3-55-Regular.woff2) format('woff2'),
-        url(//puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi-3/AlibabaPuHuiTi-3-55-Regular/AlibabaPuHuiTi-3-55-Regular.woff) format('woff'),
-        url(//puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi-3/AlibabaPuHuiTi-3-55-Regular/AlibabaPuHuiTi-3-55-Regular.ttf) format('TrueType'),
-        url(//puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi-3/AlibabaPuHuiTi-3-55-Regular/AlibabaPuHuiTi-3-55-Regular.otf) format('opentype'); */
+    src: url('/fonts/AlibabaPuHuiTi-3-55-Regular.subset.woff2') format('woff2');
 }
 
 /* 禁用 banner 头图壁纸：主题在 banner_img 为空时会渲染 url('/null') 导致 404，

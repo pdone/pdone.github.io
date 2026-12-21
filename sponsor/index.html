@@ -27,15 +27,9 @@
 <meta property="og:description" content="EN     支持 pdone 你的支持，会变成持续更新的动力 我在业余时间维护着几个免费开源的小项目，也写一些顺手的小工具放在博客上。如果它们帮你省下过一点时间，欢迎赞助支持。金额随意，多少都是心意。  去支持 先看看项目  不想花钱也没关系，页面最下面还有别的帮忙方式。                 一点热爱，一直更新       我在维护的开源项目 都还热乎着    lx-musi">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://awaw.cc/assets/sponsor/afdian.png">
-<meta property="og:image" content="https://awaw.cc/assets/sponsor/wechat-reward.png">
-<meta property="og:image" content="https://awaw.cc/assets/sponsor/wechat-reward-dark.png">
-<meta property="og:image" content="https://awaw.cc/assets/sponsor/alipay.png">
-<meta property="og:image" content="https://awaw.cc/assets/sponsor/alipay-dark.png">
-<meta property="og:image" content="https://awaw.cc/assets/sponsor/wechat-pay.png">
-<meta property="og:image" content="https://awaw.cc/assets/sponsor/wechat-pay-dark.png">
 <meta property="og:image" content="https://awaw.cc/assets/sponsor/paypal-mark.svg">
-<meta property="article:published_time" content="2026-12-21T08:32:11.387Z">
-<meta property="article:modified_time" content="2026-12-21T08:32:11.385Z">
+<meta property="article:published_time" content="2026-12-21T12:18:50.990Z">
+<meta property="article:modified_time" content="2026-12-21T12:18:50.990Z">
 <meta property="article:author" content="pdone">
 <meta property="article:tag" content="pdone,Hexo,C++,C#,developer,vue">
 <meta name="twitter:card" content="summary_large_image">
@@ -95,6 +89,7 @@
 
 <link rel="stylesheet" href="/assets/font-awesome.min.css">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Pdone's Blog" type="application/atom+xml">
+  <link rel="preconnect" href="https://waline.awaw.cc" crossorigin>
 </head>
 
 
@@ -967,21 +962,21 @@
 <div class="polaroids">
 <article class="polaroid">
 <button class="qr-btn" type="button" data-qr-open="wechat-reward" aria-label="放大微信赞赏码" data-i18n-aria="qrRewardAria">
-<span class="qr"><img class="qr-img-light" src="/assets/sponsor/wechat-reward.png" alt="微信赞赏码" data-i18n-alt="qrRewardTitle" width="600" height="600"><img class="qr-img-dark" src="/assets/sponsor/wechat-reward-dark.png" alt="微信赞赏码" data-i18n-alt="qrRewardTitle" width="600" height="600"></span>
+<span class="qr"><span class="sponsor-qr sponsor-qr-wechat-reward" role="img" aria-label="微信赞赏码" data-i18n-aria="qrRewardTitle"></span></span>
 </button>
 <h4><span data-i18n="qrRewardTitle">微信赞赏码</span><span class="hand" data-i18n="qrZoomHint">点一下放大</span></h4>
 <p data-i18n="qrRewardDesc">用微信扫一扫，金额随意</p>
 </article>
 <article class="polaroid">
 <button class="qr-btn" type="button" data-qr-open="alipay" aria-label="放大支付宝收款码" data-i18n-aria="qrAlipayAria">
-<span class="qr"><img class="qr-img-light" src="/assets/sponsor/alipay.png" alt="支付宝收款码" data-i18n-alt="qrAlipayTitle" width="600" height="600"><img class="qr-img-dark" src="/assets/sponsor/alipay-dark.png" alt="支付宝收款码" data-i18n-alt="qrAlipayTitle" width="600" height="600"></span>
+<span class="qr"><span class="sponsor-qr sponsor-qr-alipay" role="img" aria-label="支付宝收款码" data-i18n-aria="qrAlipayTitle"></span></span>
 </button>
 <h4 data-i18n="qrAlipayTitle">支付宝收款码</h4>
 <p data-i18n="qrAlipayDesc">用支付宝扫一扫</p>
 </article>
 <article class="polaroid">
 <button class="qr-btn" type="button" data-qr-open="wechat-pay" aria-label="放大微信收款码" data-i18n-aria="qrWechatAria">
-<span class="qr"><img class="qr-img-light" src="/assets/sponsor/wechat-pay.png" alt="微信收款码" data-i18n-alt="qrWechatTitle" width="600" height="600"><img class="qr-img-dark" src="/assets/sponsor/wechat-pay-dark.png" alt="微信收款码" data-i18n-alt="qrWechatTitle" width="600" height="600"></span>
+<span class="qr"><span class="sponsor-qr sponsor-qr-wechat-pay" role="img" aria-label="微信收款码" data-i18n-aria="qrWechatTitle"></span></span>
 </button>
 <h4 data-i18n="qrWechatTitle">微信收款码</h4>
 <p data-i18n="qrWechatDesc">用微信扫一扫</p>
@@ -1038,7 +1033,7 @@
 
 <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrDialogTitle">
 <div class="dialog-card">
-<div class="qr qr-dialog-img"><img class="qr-img-light" id="qrDialogImageLight" src="" alt=""><img class="qr-img-dark" id="qrDialogImageDark" src="" alt=""></div>
+<div class="qr qr-dialog-img"><img id="qrDialogImage" alt=""></div>
 <div>
 <h3 id="qrDialogTitle"></h3>
 <p id="qrDialogDesc"></p>
@@ -1053,15 +1048,15 @@
   
   
   
-    <article id="comments">
+    <article id="comments" lazyload>
       
   <div id="waline"></div>
   <script type="module">
     Fluid.utils.loadComments('#waline', function() {
-      Fluid.utils.createCssLink('https://cdn.jsdelivr.net/npm/@waline/client@3.16.1/dist/waline.css')
-      import('https://cdn.jsdelivr.net/npm/@waline/client@3.16.1/dist/waline.js').then(({ init }) => {
+      Fluid.utils.createCssLink('https://registry.npmmirror.com/@waline/client/3.16.1/files/dist/waline.css')
+      import('https://registry.npmmirror.com/@waline/client/3.16.1/files/dist/waline.js').then(({ init }) => {
         var options = Object.assign(
-          {"serverURL":"https://waline.awaw.cc","path":"window.location.pathname","meta":["nick","mail","link"],"requiredMeta":["nick"],"lang":"zh-CN","emoji":["https://gh-proxy.org/raw.githubusercontent.com/walinejs/emojis/main/alus"],"dark":"html[data-user-color-scheme=\"dark\"]","wordLimit":0,"pageSize":10},
+          {"serverURL":"https://waline.awaw.cc","path":"window.location.pathname","meta":["nick","mail","link"],"requiredMeta":["nick"],"lang":"zh-CN","emoji":["https://registry.npmmirror.com/@waline/emojis/1.4.0/files/alus"],"dark":"html[data-user-color-scheme=\"dark\"]","wordLimit":0,"pageSize":10},
           {
             el: '#waline',
             path: window.location.pathname
@@ -1186,7 +1181,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start -->
-<script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.abbr.min.js" defer></script>
-<!-- hexo injector body_end end --></body>
+</body>
 </html>

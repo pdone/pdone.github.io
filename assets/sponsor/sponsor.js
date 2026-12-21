@@ -147,9 +147,9 @@
   };
 
   var qrImages = {
-    "wechat-reward": { light: "/assets/sponsor/wechat-reward.png", dark: "/assets/sponsor/wechat-reward-dark.png" },
-    "alipay": { light: "/assets/sponsor/alipay.png", dark: "/assets/sponsor/alipay-dark.png" },
-    "wechat-pay": { light: "/assets/sponsor/wechat-pay.png", dark: "/assets/sponsor/wechat-pay-dark.png" }
+    "wechat-reward": { light: "/assets/sponsor/wechat-reward.webp", dark: "/assets/sponsor/wechat-reward-dark.webp" },
+    "alipay": { light: "/assets/sponsor/alipay.webp", dark: "/assets/sponsor/alipay-dark.webp" },
+    "wechat-pay": { light: "/assets/sponsor/wechat-pay.webp", dark: "/assets/sponsor/wechat-pay-dark.webp" }
   };
 
   var lang = (function () {
@@ -166,19 +166,34 @@
   function dict() { return I18N[lang]; }
 
   var dialog = document.getElementById("qrDialog");
-  var dialogImageLight = document.getElementById("qrDialogImageLight");
-  var dialogImageDark = document.getElementById("qrDialogImageDark");
+  var dialogImage = document.getElementById("qrDialogImage");
   var dialogTitle = document.getElementById("qrDialogTitle");
   var dialogDesc = document.getElementById("qrDialogDesc");
   var currentDialogKey = null;
+
+  function isDarkScheme() {
+    return document.documentElement.getAttribute("data-user-color-scheme") === "dark";
+  }
+
+  function qrSrc(key, dark) {
+    var item = qrImages[key];
+    if (!item) return "";
+    return dark ? item.dark : item.light;
+  }
+
+  function syncQrImages() {
+    if (dialog && dialog.open && currentDialogKey && dialogImage) {
+      var src = qrSrc(currentDialogKey, isDarkScheme());
+      if (src && dialogImage.getAttribute("src") !== src) dialogImage.src = src;
+    }
+  }
 
   function fillDialog(key) {
     var info = dict().qrInfo[key];
     if (!info) return;
     dialogTitle.textContent = info.name;
     dialogDesc.textContent = info.desc;
-    if (dialogImageLight) dialogImageLight.alt = info.name;
-    if (dialogImageDark) dialogImageDark.alt = info.name;
+    if (dialogImage) dialogImage.alt = info.name;
   }
 
   function applyLang(next) {
@@ -233,8 +248,7 @@
       if (!qrImages[key] || !dialog) return;
       currentDialogKey = key;
       fillDialog(key);
-      if (dialogImageLight) dialogImageLight.src = qrImages[key].light;
-      if (dialogImageDark) dialogImageDark.src = qrImages[key].dark;
+      if (dialogImage) dialogImage.src = qrSrc(key, isDarkScheme());
       dialog.showModal();
     });
   });
@@ -244,5 +258,12 @@
     dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
   }
 
+  syncQrImages();
+  if (window.MutationObserver) {
+    new MutationObserver(syncQrImages).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-user-color-scheme"]
+    });
+  }
   applyLang(lang);
 })();

@@ -430,9 +430,21 @@ html[data-user-color-scheme="dark"] #sponsor-page .polaroid:hover {
   box-shadow: inset 0 0 0 1px rgba(38, 55, 74, .14);
 }
 #sponsor-page .qr img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
-#sponsor-page .qr img.qr-img-dark { display: none; }
-html[data-user-color-scheme="dark"] #sponsor-page .qr img.qr-img-light { display: none; }
-html[data-user-color-scheme="dark"] #sponsor-page .qr img.qr-img-dark { display: block; }
+#sponsor-page .qr .sponsor-qr {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+#sponsor-page .qr .sponsor-qr-wechat-reward { background-image: url(wechat-reward.webp); }
+#sponsor-page .qr .sponsor-qr-alipay { background-image: url(alipay.webp); }
+#sponsor-page .qr .sponsor-qr-wechat-pay { background-image: url(wechat-pay.webp); }
+html[data-user-color-scheme="dark"] #sponsor-page .qr .sponsor-qr-wechat-reward { background-image: url(wechat-reward-dark.webp); }
+html[data-user-color-scheme="dark"] #sponsor-page .qr .sponsor-qr-alipay { background-image: url(alipay-dark.webp); }
+html[data-user-color-scheme="dark"] #sponsor-page .qr .sponsor-qr-wechat-pay { background-image: url(wechat-pay-dark.webp); }
 html[data-user-color-scheme="dark"] #sponsor-page .qr { background: #1b2532; box-shadow: inset 0 0 0 1px rgba(232, 240, 250, .16); }
 
 #sponsor-page .polaroid-paypal { display: flex; flex-direction: column; }
