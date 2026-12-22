@@ -18,7 +18,7 @@
       qrRewardDesc: "用微信扫一扫，金额随意",
       qrRewardAria: "放大微信赞赏码",
       qrZoomHint: "点击可放大",
-      qrOpenGo: "显示 →",
+      qrOpenGo: "显示",
       qrAlipayTitle: "支付宝收款码",
       qrAlipayDesc: "用支付宝扫一扫",
       qrAlipayAria: "放大支付宝收款码",
@@ -28,8 +28,8 @@
       qrPaypalDesc: "海外朋友可用",
       wayAfdianTitle: "爱发电",
       wayAfdianDesc: "按月或一次性支持，支付宝和微信都能付",
-      wayAfdianGo: "前往 →",
-      paypalGo: "前往 →",
+      wayAfdianGo: "前往",
+      paypalGo: "前往",
       useTitle: "你的支持会用在",
       use1Title: "Token费用",
       use1Desc: "给 AI 助手充点额度，补代码、查问题、翻文档都靠它。",
@@ -83,7 +83,7 @@
       qrRewardDesc: "Scan with WeChat, any amount",
       qrRewardAria: "Enlarge WeChat reward code",
       qrZoomHint: "Click to enlarge",
-      qrOpenGo: "Show →",
+      qrOpenGo: "Show",
       qrAlipayTitle: "Alipay QR code",
       qrAlipayDesc: "Scan with Alipay",
       qrAlipayAria: "Enlarge Alipay QR code",
@@ -93,8 +93,8 @@
       qrPaypalDesc: "For international supporters",
       wayAfdianTitle: "Afdian",
       wayAfdianDesc: "Monthly or one-time support, payable with Alipay or WeChat",
-      wayAfdianGo: "Visit →",
-      paypalGo: "Visit →",
+      wayAfdianGo: "Visit",
+      paypalGo: "Visit",
       useTitle: "Where your support goes",
       use1Title: "Token costs",
       use1Desc: "Top-ups for my AI assistant—it helps write code, debug, and dig through docs.",
@@ -232,20 +232,39 @@
     });
   }
 
+  var dialogOpenToken = 0;
+
+  function openQrDialog(key) {
+    if (!qrImages[key] || !dialog) return;
+    var token = ++dialogOpenToken;
+    currentDialogKey = key;
+    fillDialog(key);
+    var src = qrSrc(key, isDarkScheme());
+    if (dialogImage && dialogImage.getAttribute("src") !== src) {
+      dialogImage.src = src;
+    }
+    function show() {
+      if (token !== dialogOpenToken) return;
+      if (!dialog.open) dialog.showModal();
+    }
+    // 等新二维码解码完成再展示弹层，避免先闪出上一次的旧图
+    if (dialogImage && dialogImage.decode) {
+      dialogImage.decode().then(show, show);
+      return;
+    }
+    show();
+  }
+
   document.querySelectorAll("#sponsor-page [data-qr-open]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var key = btn.dataset.qrOpen;
-      if (!qrImages[key] || !dialog) return;
-      currentDialogKey = key;
-      fillDialog(key);
-      if (dialogImage) dialogImage.src = qrSrc(key, isDarkScheme());
-      dialog.showModal();
+      openQrDialog(btn.dataset.qrOpen);
     });
   });
   if (dialog) {
     var closeBtn = document.getElementById("qrDialogClose");
     if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
     dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", function () { dialogOpenToken++; });
   }
 
   syncQrImages();

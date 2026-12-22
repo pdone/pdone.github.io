@@ -392,7 +392,6 @@ html[data-user-color-scheme="dark"] #sponsor-page .qr .sponsor-qr-wechat-pay { b
 @media (max-width: 400px) {
   #sponsor-page .pay-qr-card { padding: 10px 12px; gap: 10px; }
   #sponsor-page .pay-qr-card h3 { font-size: 13.5px; }
-  #sponsor-page .qr-row-go { font-size: 12.5px; }
 }
 @media (max-width: 380px) {
   #sponsor-page h1 { font-size: 27px; }
